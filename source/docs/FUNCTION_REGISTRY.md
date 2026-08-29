@@ -22,7 +22,6 @@
 | 日程、任务与计时器 | `active` | 查看与管理日程、任务和提醒；聊天可读取相关上下文。 | `server/schedule_routes.py`、`server/schedule_chat_context.py`、`neuralpal/calendar/`、`src/components/schedule/` | 语音架构精简不删除这些业务能力。 |
 | 记忆宫殿 | `active` | 保存、检索、维护并查看短中长期记忆。 | `neuralpal/memory/`、`server/memory_routes.py`、`src/components/memory/` | 记忆只提供事实上下文，不再注入关系阶段或人格表演规则。 |
 | Agent 与电脑代办 | `available` | 先提出动作，按确定性风险规则决定是否需要确认。 | `neuralpal/tools/agent/`、`neuralpal/agent_loop/`、`server/agent_loop_routes.py` | 亲密度不参与权限判断。 |
-| 登录、账号与可选用户资料 | `active` | 登录、注册、角色权限、可选显示名与模型密钥配置。 | `server/auth.py`、`server/user_persona.py`、`src/hooks/useUserPersona.ts` | 已有 `style_prompt` 数据暂时保留但不注入模型，等待后续统一决定。 |
 | Life Loop / 世界上下文 | `active` | Today、Missions、Open Loops、世界状态同步和主动触达。 | `neuralpal/life_loop/`、`neuralpal/shenzhou/`、`src/components/life/` | 属于任务和上下文能力，不等于虚拟陪伴生活设定。 |
 | Trace 与审计 | `active` | 记录路由、模型、记忆、耗时、错误和最终文本。 | `neuralpal/trace/`、`server/trace_routes.py`、`src/lib/executionTrace.ts` | 已移除旧 TTS 专属字段。 |
 | PWA 与系统权限 | `available` | 安装、更新提示、macOS 权限检测与授权引导。 | `src/hooks/usePwaInstall.ts`、`src/hooks/usePwaUpdate.ts`、`src/components/system/` | 系统授权与语音模型无关。 |
@@ -37,6 +36,7 @@
 | Trust Points、亲密度、Charm、关系阶段 | `retired` | 不再影响回复、主动触达或权限；权限只看动作风险和用户授权。 | 2026-08-26 | 后端、界面、数据模型、路由和测试均已移除。 |
 | MBTI、角色调参、首次角色开场、签名和重复人格 Prompt | `retired` | 统一替换为一份用户确认的女性伴侣性格/回复语气规则。 | 2026-08-26 | Realtime 与文字聊天共用 `SHENZHOU_PERSONALITY_V1`。 |
 | 工作/陪伴/加班模式及加班亲密度成本 | `retired` | 日程仍负责时间和任务，不再改变人格、回复长度或工具权限。 | 2026-08-26 | 状态模块、API、UI 与测试均已删除。 |
+| 登录、注册与账号页 | `retired` | 网站打开即用，本地会话自动生效。 | 2026-08-29 | 无登录页、无注册页。 |
 | BOX-3 固件与设备桥 | `retired` | 开源包只保留网站。设备 Realtime 桥、固件和 BOX-3 环境变量已删除。 | 2026-08-29 | 仓库内不再包含 `firmware/box3` 与 `box3_*.py`。 |
 
 ## 施工规则

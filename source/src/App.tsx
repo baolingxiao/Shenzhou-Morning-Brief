@@ -10,7 +10,7 @@ export default function App() {
           <p className="text-[11px] uppercase tracking-[0.22em] text-shenzhou-text-soft">Shenzhou</p>
           <h1 className="mt-1 text-xl font-medium text-shenzhou-accent">Morning Brief</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-shenzhou-text-muted">
-            本地网站版晨报：先在首页填入你自己的 API，再生成有出处的中文新闻，并用 OpenAI Realtime 播报。X 是可选项。
+            打开就能用，不用注册或登录。点「生成今晨简报」即可拉取新闻；语音播报需要时再到 API 配置里填入你自己的密钥。X 是可选项。
           </p>
         </header>
         <main className="mx-auto grid max-w-5xl gap-4 px-4 py-5 md:px-8">

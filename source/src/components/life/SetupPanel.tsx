@@ -16,7 +16,7 @@ export function openSetupPanel() {
 export function SetupPanel() {
   const [status, setStatus] = useState<SetupStatus | null>(null)
   const [draft, setDraft] = useState<Record<string, string>>({})
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -27,7 +27,6 @@ export function SetupPanel() {
       if (!active) return
       setStatus(next)
       setDraft(Object.fromEntries(next.fields.map((field) => [field.key, field.secret ? '' : field.value])))
-      setOpen(!next.ready.doubao || !next.ready.openai)
     }).catch((reason: unknown) => {
       if (active) setError(reason instanceof Error ? reason.message : '无法读取 API 配置')
     })
@@ -79,13 +78,13 @@ export function SetupPanel() {
             <h2 className="text-sm font-medium">API 配置</h2>
           </div>
           <p className="mt-1 max-w-2xl text-xs leading-5 text-shenzhou-text-muted">
-            字段与仓库根目录 <code className="text-shenzhou-accent">.env.example</code> 一致。密钥只保存在你自己电脑的 <code className="text-shenzhou-accent">.env</code>，不会提交、也不会完整回传到浏览器。
+            字段与 <code className="text-shenzhou-accent">.env.example</code> 一致，密钥只写入本机 <code className="text-shenzhou-accent">.env</code>。不登录、不注册；先用晨报，需要语音时再展开填写。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {status && (
             <span className={`rounded-full border px-2.5 py-1 text-[10px] ${status.ready.doubao && status.ready.openai ? 'border-shenzhou-green/40 text-shenzhou-green' : 'border-shenzhou-accent/40 text-shenzhou-accent'}`}>
-              {status.ready.doubao && status.ready.openai ? '核心 API 已就绪' : '还需要豆包和 OpenAI 密钥'}
+              {status.ready.doubao && status.ready.openai ? '核心 API 已就绪' : '播报前再填密钥即可'}
             </span>
           )}
           <button

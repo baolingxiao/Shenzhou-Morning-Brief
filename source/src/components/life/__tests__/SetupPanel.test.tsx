@@ -94,6 +94,7 @@ describe('SetupPanel', () => {
     const user = userEvent.setup()
     render(<SetupPanel />)
     expect(await screen.findByRole('heading', { name: 'API 配置' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '展开配置' }))
     expect(screen.getByText(/X（原推特）资讯来源是可选的/)).toBeInTheDocument()
     expect(screen.getByText(/X Developer Portal/)).toBeInTheDocument()
     expect(screen.getByLabelText('豆包 API Key')).toBeInTheDocument()

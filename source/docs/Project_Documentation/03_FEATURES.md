@@ -8,11 +8,10 @@
 - 入口：`src/components/boot/NeuralInterface.tsx`
 - 链路：`src/hooks/useChat.ts` → `/api/chat` → `server/main.py`
 
-## 2) 身份与用户资料【已完成】
+## 2) 身份与用户资料【已下线】
 
-- 登录、注册、会话令牌和角色权限。
-- 用户显示名和模型密钥可选配置。
-- `style_prompt` 目前不注入文字或语音模型，等待统一性格方案。
+- 网站版不提供登录、注册或账号页，打开即可使用。
+- API 密钥只在本机配置，不绑定用户账号。
 
 ## 3) 记忆宫殿【已完成】
 

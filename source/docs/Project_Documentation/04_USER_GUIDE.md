@@ -22,19 +22,11 @@ cp .env.example .env
 cd source && npm run dev
 ```
 
-打开 http://127.0.0.1:5190
+打开 http://127.0.0.1:5190 ，无需登录。点「生成今晨简报」就能用。
 
-## 3. 第一次配置
+语音播报或中文稿再展开首页「API 配置」填写豆包 / OpenAI。X 可以一直留空。
 
-在首页「API 配置」填写：
-
-1. 豆包 API Key，用于中文晨报稿
-2. OpenAI API Key，用于语音播报
-3. X 可以留空。想用关注时间线时，按页面上的步骤去 [X Developer Portal](https://developer.x.com/en/portal/dashboard) 创建应用，把 Client ID / Secret 填进同一页，保存后再到 Morning Brief「起床设置」点「连接 X」
-
-保存后密钥写入本机 `.env`，页面只显示掩码。
-
-## 4. 使用晨报
+## 3. 使用晨报
 
 1. 点「生成今晨简报」
 2. 点「生成并播放今日播客」
