@@ -28,7 +28,13 @@ export function SetupPanel() {
       setStatus(next)
       setDraft(Object.fromEntries(next.fields.map((field) => [field.key, field.secret ? '' : field.value])))
     }).catch((reason: unknown) => {
-      if (active) setError(reason instanceof Error ? reason.message : '无法读取 API 配置')
+      if (!active) return
+      const message = reason instanceof Error ? reason.message : '无法读取 API 配置'
+      setError(
+        /not found|404/i.test(message)
+          ? '配置接口连不上。请确认本仓库后端在 8766 端口运行，并关掉其他占用 5190/8766 的沈昼进程后刷新。'
+          : message,
+      )
     })
     const onOpen = () => setOpen(true)
     window.addEventListener(OPEN_SETUP_EVENT, onOpen)
