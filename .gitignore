@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.cursor/
+node_modules/
+dist/
+dev-dist/
+.env
+data/
+source/data/
+.DS_Store
+*.egg-info/
+.vite/
+coverage/

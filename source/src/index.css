@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-shenzhou-bg: #0f0d12;
+  --color-shenzhou-card: #16131c;
+  --color-shenzhou-accent: #f5d7a1;
+  --color-shenzhou-accent-soft: rgba(245, 215, 161, 0.12);
+  --color-shenzhou-border: #2a2633;
+  --color-shenzhou-border-strong: #4a4458;
+  --color-shenzhou-text: #f5f1ea;
+  --color-shenzhou-text-muted: #b7b0a4;
+  --color-shenzhou-text-soft: #8a8378;
+  --color-shenzhou-green: #7dcea0;
+  --color-shenzhou-red: #e08a8a;
+  --radius-shenzhou-md: 24px;
+  --radius-shenzhou-sm: 16px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0f0d12;
+  color: #f5f1ea;
+  font-family: "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+}
